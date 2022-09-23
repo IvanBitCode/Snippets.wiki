@@ -1,0 +1,111 @@
+## Paths
+```python
+# We need to import:
+from pathlib import Path
+
+# Create a raw path using the r prefix
+Path(r"C:\Programs\Microsoft")
+
+# Combine paths using /
+Path(r"C:\Programs\Microsoft") / Path("VS Code") / "V17"
+
+# Return the home directory of the current user
+Path.home()
+
+# Check if a path exists, is a directory or if it is a file
+path = Path(r"C:\Programs\Microsoft")
+path.exists()
+path.is_file()
+path.is_dir()
+
+# Gets the file name of a path, extension or parent
+path = Path(r"C:\Programs\Microsoft\Word.exe")
+path.parent  #gets: C:\Programs\Microsoft
+path.name    #gets: Word.exe
+path.stem    #gets: Word
+path.suffix  #gets: .exe (extension)
+path.parent.name  #gets: Microsoft
+
+# Create a new path re using an existing one
+path = Path(r"C:\Programs\Microsoft\Word.exe")
+path2 = path.with_name("Excel.exe")
+print(path2)  #prints C:\Programs\Microsoft\Excel.exe
+
+path = Path(r"C:\Programs\Microsoft\Word.exe")
+path2 = path.with_suffix(".txt")
+print(path2)  #prints C:\Programs\Microsoft\Excel.txt
+```
+
+## Directories
+```python
+# We need to import:
+from pathlib import Path
+
+path = Path("ecommers")
+path.exists() #check if dir exists
+path.mkdir()  #create dir
+path.rmdir()  #remove dir
+path.rename("ecommers2")
+
+# Get a list of directories and files from a path (not recursively)
+path.iterdir()  #returns a generator object.
+
+# Note: a generator object gets a new value with every iteration. This is more efficent for directories with thousands of files. Example:
+
+for p in path.iterdir():
+    print(p)
+
+# Convert the generator to a list
+paths = [p for p in path.iterdir()]
+
+# If we are only interested in files:
+paths = [p for p in path.iterdir() if p.is_file]
+
+# Get a list of directories and files from a path RECURSIVELY
+We use the recursive glob function (rglob):
+path = Path(r"C:\Programs\Microsoft")
+py_files = [p for p in path.rglob("*.py")]
+```
+
+## Files
+```python
+# We need to import:
+from pathlib import Path
+
+path = Path("ecommers/file.py")
+path.exists()  # check if file exists
+path.rename("init.py") 
+path.unlink()  #delete file
+
+# Get the content of a file as a string
+path = Path("ecommers/file.py")
+path.read_text()
+
+# The read_text() method do the same job as:
+with open("file.py", "r") as file:
+   ...
+# Therefore it is better to use read_text()
+
+# Get lines of a file
+with open("file.txt") as file:
+    lines = [line.strip() for line in file]
+    lines.remove('') # Remove empty lines from list.
+
+    # Remove empty lines from list in one line:
+    lines = [line.strip() for line in file if line.strip()]
+
+# Create a file set its content
+path = Path("ecommers/file.py")
+path.write_text("content")
+
+# Writing a list to a file
+path.write_text("\n".join(python_list))
+
+# Copying and moving files and dirs
+import shutil
+
+source = Path("ecommers/file1.txt")
+target = Path("ecommers/prod/file1.txt")
+shutil.copy(source, target)
+```
+
