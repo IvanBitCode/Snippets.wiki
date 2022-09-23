@@ -20,20 +20,20 @@ path.is_dir()
 
 # Gets the file name of a path, extension or parent
 path = Path(r"C:\Programs\Microsoft\Word.exe")
-path.parent  #gets: C:\Programs\Microsoft
-path.name    #gets: Word.exe
-path.stem    #gets: Word
-path.suffix  #gets: .exe (extension)
-path.parent.name  #gets: Microsoft
+path.parent  # Gets: C:\Programs\Microsoft
+path.name    # Gets: Word.exe
+path.stem    # Gets: Word
+path.suffix  # Gets: .exe (extension)
+path.parent.name  # Gets: Microsoft
 
 # Create a new path re using an existing one
 path = Path(r"C:\Programs\Microsoft\Word.exe")
 path2 = path.with_name("Excel.exe")
-print(path2)  #prints C:\Programs\Microsoft\Excel.exe
+print(path2)  # Prints C:\Programs\Microsoft\Excel.exe
 
 path = Path(r"C:\Programs\Microsoft\Word.exe")
 path2 = path.with_suffix(".txt")
-print(path2)  #prints C:\Programs\Microsoft\Excel.txt
+print(path2)  # Prints C:\Programs\Microsoft\Excel.txt
 ```
 
 ## Directories
@@ -42,16 +42,17 @@ print(path2)  #prints C:\Programs\Microsoft\Excel.txt
 from pathlib import Path
 
 path = Path("ecommers")
-path.exists() #check if dir exists
-path.mkdir()  #create dir
-path.rmdir()  #remove dir
+path.exists() # Check if dir exists
+path.mkdir()  # Create dir
+path.rmdir()  # Remove dir
 path.rename("ecommers2")
 
 # Get a list of directories and files from a path (not recursively)
-path.iterdir()  #returns a generator object.
+path.iterdir()  # Returns a generator object.
 
-# Note: a generator object gets a new value with every iteration. This is more efficent for directories with thousands of files. Example:
-
+# Note: a generator object gets a new value with every iteration. 
+        This is more efficent for directories with thousands of files. 
+# Example:
 for p in path.iterdir():
     print(p)
 
@@ -65,6 +66,9 @@ paths = [p for p in path.iterdir() if p.is_file]
 We use the recursive glob function (rglob):
 path = Path(r"C:\Programs\Microsoft")
 py_files = [p for p in path.rglob("*.py")]
+
+# Get the current user directory:
+os.path.expanduer('~')  # Gets C:\Users\ivanb
 ```
 
 ## Files
