@@ -42,10 +42,16 @@ print("| {:<10} | {:<15} | {:>5} |".format(name, last, age))
 
 # Prints:
 # | Ivan       | Bahamaca        |    37 |
+
+# :< means aligned to the left 
+# :> means aligned to the right 
 ```
 
-:< means aligned to the left
-:< means aligned to the right
+To format float numbers:
+```python
+pi = 3.1416
+print(f"Pi = {pi:.2f}")  # Prints Pi = 3.14
+```
 
 ## String Methods
 ```python
