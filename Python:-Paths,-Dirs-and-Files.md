@@ -51,7 +51,7 @@ path.rename("ecommers2")
 path.iterdir()  # Returns a generator object.
 
 # Note: a generator object gets a new value with every iteration. 
-        This is more efficent for directories with thousands of files. 
+#       This is more efficent for directories with thousands of files. 
 # Example:
 for p in path.iterdir():
     print(p)
@@ -63,7 +63,7 @@ paths = [p for p in path.iterdir()]
 paths = [p for p in path.iterdir() if p.is_file]
 
 # Get a list of directories and files from a path RECURSIVELY
-We use the recursive glob function (rglob):
+# We use the recursive glob function (rglob):
 path = Path(r"C:\Programs\Microsoft")
 py_files = [p for p in path.rglob("*.py")]
 
@@ -110,7 +110,7 @@ import shutil
 source = Path("ecommers/file1.txt")
 target = Path("ecommers/prod/file1.txt")
 shutil.copy(source, target)
-# Note: If target file exist, it will be replaced
+# Note: If target file exist, it will be replaced.
 ```
 
 ## Copy files in parallel
